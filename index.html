@@ -1,0 +1,123 @@
+{% load static %}{# 预加载static标签库 #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ welcome }}</title>
+    <style>
+        *{padding: 0;margin: 0;border:0;}
+        a{text-decoration: none;}
+
+        #body{width:100%;height:auto;z-index:-1;position:absolute;top:0; left:0; bottom:0; right:0;
+        overflow: auto;background: linear-gradient(blue, pink, blue,pink,blue) local repeat-y;
+        }
+
+        #head{width:100%;height:70px;background-color:#4ac1f7;position:fixed;z-index:10;
+        left:0;top:0;}
+        #head:hover{animation: test1 infinite 2s}
+
+        #head a{padding-left:50px;padding-top:30px;font-size:22px;color:black}
+
+        #head a:hover{color:pink}
+
+        #head div{position:absolute; top: 10px;right:1px;font-size:20px;color:black}
+
+        #head a.user{position:relative;font-size:16px;color:black;right:23px;padding-left:10px}
+
+        #head div a.user:hover{color:royalblue}
+
+        #head div div{position:absolute; top:0;right:40px;font-size:20px;color:black}
+
+        #head div a.out{position:relative;font-size:16px;color:black;right:60px;padding:0}
+
+        #head div a.out:hover{color:royalblue}
+
+        @keyframes test1 {
+            0%{background-color:#4ac1f7;box-shadow:skyblue 0 10px 10px}
+            50%{background-color:skyblue;box-shadow:#4ac1f7 0 10px 10px}
+            100%{background-color:#4ac1f7;box-shadow:skyblue 0 10px 10px}
+        }
+
+        .head{width:80%;height:20%;background-color:#79aec8;position:relative;top:90px;
+        margin:0 auto 50px;display:flex;justify-content:center;align-items:center;
+        border-radius: 50px;overflow-wrap: anywhere}
+
+        .head:hover{background-color:skyblue}
+
+        img{width:60px;height:60px;position:relative;left:5px;top:5px;border-radius:100%;
+        transition:transform 100s ease 0.1s}
+
+        img:hover{transform:rotate(72000deg)}
+
+        #left{width:30%;height:100%;float: left;position: relative;left:5%}
+
+        #right{width:30%;height:100%;float: left;position: relative;left:15%}
+
+        #mid{width:20%;height:100%;float:left;position:relative;left:10%;}
+
+        #mid div{width:40%;height:20%;background-color:white;color:black;z-index:9;
+        position:relative;top:90px;margin:0 auto 50px;display:flex;
+        justify-content: center;align-items: center;}
+
+        #mid div:hover{color:pink;background-color:blue;font-size:18px}
+
+    </style>
+</head>
+<body>
+    <div id="body">
+        <div id="head">
+             <img src="{% static 'image/sleep.jpg' %}">{# 修改图片引用为静态文件引用 #}
+             <a href="/app1/xiaotianran1">欢迎页面</a>
+             <a href={% url "myxiaotianran" %}>正常页面</a>
+             <a href="{% url "app1:myxiaotianran2" %}">显示数据</a>
+             <a href="/admin/">管理员登录</a>
+             <a href="/myself">个人简介</a>
+             <a href="/bilibili">跳转到bilibili</a>
+            <div>
+                {% if username or the_user %}
+                    <div>{{ username }}{{ the_user.username }}</div><br>
+                    <a href="/logout" class="out">退出登录</a>
+                {% else %}
+                    未登录<br>
+                    <a href="/register" class="user">注册</a>
+                    <a href="/login" class="user">登录</a>
+                {% endif %}
+            </div>
+        </div>
+        <div id="left">
+            {% for user in users %}                  {# 反向解析方法传入参数 #}
+                <a href={% url "app1:myxiaotianran3" user.id user.username %}>
+                    {{ loop_counter }}<div class="head">用户:{{user.username}}<br>是否删除:{{user.is_deleted}}</div>
+                </a>
+            {% empty %}
+                <div class="head"></div><div class="head"></div><div class="head"></div>
+                <div class="head"></div><div class="head"></div><div class="head"></div>
+                <div class="head"></div><div class="head"></div><div class="head"></div>
+                <div class="head"></div>
+            {% endfor %}
+            {% for _ in empty %}
+                <div class="head"></div>
+            {% endfor %}
+        </div>
+        <div id="mid">
+            {# 直接访问方式路由，开头为/，之后为从主路由到目标视图函数的路由 #}
+            <a href="/app1/xiaotianran1"><div>欢迎页面</div></a>
+            {# 如果不经过子路由，可以不写命名空间 #}
+            <a href={% url "myxiaotianran" %}><div>正常页面</div></a>
+            {# 反向解析方式路由，开头为主路由中的命名空间，结尾为命名空间所属子路由的路由的name的值。 #}
+            <a href="{% url "app1:myxiaotianran2" %}"><div>显示数据</div></a>
+        </div>
+        <div id="right">
+            <div class="head"></div>
+            <div class="head"></div>
+            <div class="head"></div>
+            <div class="head"></div>
+            <div class="head"></div>
+            <div class="head"></div>
+            <div class="head"></div>
+            <div class="head"></div>
+            <div class="head"></div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,93 @@
+{% load Cipher %}   {# 加载自制过滤器 #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ the_user.username }}</title>
+    <style>
+        *{background: white}
+
+        a{text-decoration: none}
+    </style>
+
+</head>
+<body>
+    <h4>
+    {# 注意，在django访问一个未在上下文中明确定义的变量时不会抛出错误，而是会尝试查找该变量，而request中包含user属性 #}
+    {% if the_user %}
+                    {# 过滤器，将用户名首字母大写 #}
+        用户名:{{ the_user.username|title }}<br>
+                    {# 过滤器，将密码与自定义过滤器加密后显示前三位，其余省略 #}
+        密码:{{ the_user.password|add:the_user.password|reversed_string|slice:3}}...<br>
+        年龄:{{ the_user.age }}
+        {% if the_user.age < 18 %}
+        未成年
+        {% elif the_user.age < 130 %}
+        已成年
+        {% else %}
+        不是人
+        {% endif %}
+        <br>
+        性别:{{ the_user.sex }}<br>
+        <br>
+    {% else %}
+        暂无用户数据!
+    {% endif %}
+    </h4>
+    <div><a href="{% url "app1:myxiaotianran2" %}">返回数据页</a></div>
+
+    {% if data %}
+        <h1>data_name：{{ data.name|title }}</h1>
+        <h1>data_likes：{{ data.likes.0|join:"+" }}</h1>
+        <h1>data_likes：{{ data.likes.1|join:"-" }}</h1>
+        {% for all_like in data.likes %}counter
+            {% for like in all_like %}
+                {% if forloop.first %}
+                    开始&nbsp;&nbsp;
+                {% endif %}
+                      {# 获得父循环的参数 #}                {# 从1开始按循环次数编号 #}
+                <span>{{ forloop.parentloop.counter }}-{{ forloop.counter }}：{{ like }}</span>&nbsp;&nbsp;
+                {% if forloop.last %}
+                    结束
+                {% endif %}
+            {% endfor %}<p>counter0
+            {% for like in all_like %}
+                {% if forloop.first %}
+                    开始&nbsp;&nbsp;
+                {% endif %}                              {# 从0开始按循环次数编号 #}
+                <span>{{ forloop.parentloop.counter }}-{{ forloop.counter0 }}：{{ like }}</span>&nbsp;&nbsp;
+                {% if forloop.last %}
+                    结束
+                {% endif %}
+            {% endfor %}<p>revvcounter
+            {% for like in all_like %}
+                {% if forloop.first %}
+                    开始&nbsp;&nbsp;
+                {% endif %}                              {# 以1结尾按循环次数倒序标号 #}
+                <span>{{ forloop.parentloop.counter }}-{{ forloop.revcounter }}：{{ like }}</span>&nbsp;&nbsp;
+                {% if forloop.last %}
+                    结束
+                {% endif %}
+            {% endfor %}<p>revvcounter0
+            {% for like in all_like %}
+                {% if forloop.first %}
+                    开始&nbsp;&nbsp;
+                {% endif %}                              {# 以0结尾按循环次数倒序标号 #}
+                <span>{{ forloop.parentloop.counter }}-{{ forloop.revcounter0 }}：{{ like }}</span>&nbsp;&nbsp;
+                {% if forloop.last %}
+                    结束
+                {% endif %}
+            {% endfor %}<p>
+        {% endfor %}
+        {% now "y-m-d" as current_date %}
+        <h1>注册日期：{{ data.datatime|date:"Y-m-d"|default:current_date }}</h1>
+        {% comment %}
+        将现在时间转换为年-月-日的形式，并作为current_date变量保存起来
+        将注册日期转换为年-月-日的形式显示。如果不存在，则显示current_date #}
+        {% endcomment %}
+    {% endif %}
+
+
+
+</body>
+</html>
